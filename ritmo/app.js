@@ -150,9 +150,10 @@ function viewer(id){
 }
 function animate(id){anim={id,t:0,last:performance.now(),speed:1,turn:false,paused:false}}
 function draw(now){
- if(anim&&!anim.paused&&now-anim.last>=33){
-   anim.t+=Math.min(.12,(now-anim.last)/1000)*anim.speed;anim.last=now
-   $('#model').innerHTML=frame(anim.id,anim.t,false,anim.turn)
+ if(anim){
+   if(!anim.paused)anim.t+=Math.min(.08,(now-anim.last)/1000)*anim.speed
+   anim.last=now
+   RitmoMotion.paint($('#model'),anim,now)
  }
  requestAnimationFrame(draw)
 }
@@ -281,7 +282,7 @@ document.addEventListener('click',e=>{
  case 'clear':filter=0;query='';onlyMine=onlyFav=false;render();break
  case 'motion':anim.paused=!anim.paused;button.outerHTML=ib('motion',anim.paused?'play':'pause',anim.paused?'Animar':'Pausar animação','tool');break
  case 'speed':anim.speed=anim.speed===1?.5:1;button.textContent=anim.speed===1?'1×':'0,5×';break
- case 'angle':anim.turn=!anim.turn;button.classList.toggle('marked');$('#model').innerHTML=frame(anim.id,anim.t,false,anim.turn);break
+ case 'angle':anim.turn=!anim.turn;button.classList.toggle('marked');break
  case 'start':start();break
  case 'pause':pause();break
  case 'next':advance(1);break
